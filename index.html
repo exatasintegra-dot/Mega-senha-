@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mega Senha</title>
+<meta name="claude:search" content="Jogo de palavras em português para duas duplas, no estilo Mega Senha. Um dá dicas de uma palavra e o parceiro adivinha a senha contra o relógio, com placar.">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#4a2f7a">
+<style>
+html{background:var(--bg);min-height:100%}
+:root{color-scheme:light;--bg:#4a2f7a;--card:#fffdf6;--ink:#1d1730;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#231540;--card:#2a2140;--ink:#f3f1e8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#231540;--card:#2a2140;--ink:#f3f1e8}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:#fff;font:600 16px/1.45 Nunito,system-ui,sans-serif}
+main{max-width:26rem;margin:auto;padding:1rem;text-align:center}
+h1{font:2.4rem 'Lilita One',Impact,sans-serif}
+.carta{background:var(--card);color:var(--ink);border-radius:22px;border:6px solid #ffcf3f;padding:1rem;min-height:21rem;display:flex;flex-direction:column;justify-content:center;gap:1rem;margin-top:.8rem}
+.senha{font:2.7rem/1.1 'Lilita One',sans-serif;overflow-wrap:anywhere}
+.tempo{font:3rem 'Lilita One',sans-serif}
+button{font:800 1.05rem Nunito,system-ui,sans-serif;border:0;border-radius:14px;padding:1rem;background:#ffcf3f;color:#1d1730;cursor:pointer}
+.acoes{display:grid;gap:.6rem;margin-top:.8rem}
+.carta label{display:grid;gap:.3rem;text-align:left}
+input{font:800 1.1rem Nunito,system-ui,sans-serif;width:100%;padding:.7rem;border-radius:12px;border:2px solid #8a7fa8;background:var(--card);color:var(--ink)}
+.sec{background:var(--card);color:var(--ink)}
+details{margin-top:1.2rem;text-align:left}
+</style>
+</head>
+<body>
+<main>
+<h1>Mega Senha</h1>
+<p id="placar"></p>
+<div class="carta" id="carta"></div>
+<div class="acoes" id="acoes"></div>
+<details>
+<summary>Como jogar</summary>
+<p>Duas duplas. Em cada vez, uma pessoa vê a senha e dá dicas de uma palavra só; o parceiro tenta adivinhar. Não vale usar a própria senha, parte dela, tradução ou gestos. São 60 segundos para acertar o máximo de senhas, e pode pular à vontade. Cada acerto vale 1 ponto. A dupla troca os papéis a cada vez, e cada dupla joga 4 vezes.</p>
+</details>
+</main>
+<script>
+const banco=`Abacate Abajur Abelha Academia Açaí Acordeão Aeroporto Agulha Alface Algodão Aliança Almofada Amendoim Âncora Anel Antena Aquário Aranha Arco-íris Armadilha Árvore Astronauta Avalanche Avião Azeitona Balança Baleia Balão Banana Bandeira Banheiro Baralho Barba Barraca Bateria Batom Baú Bengala Berço Biblioteca Bicicleta Bigode Binóculo Boliche Bolha Bombeiro Boneca Borboleta Borracha Bota Brigadeiro Bruxa Bússola Buzina Cabide Cachoeira Cacto Cadeado Café Calendário Camelo Caneta Canguru Canudo Capacete Capivara Caracol Carnaval Carroça Carteiro Casamento Castelo Caverna Cebola Cegonha Cemitério Cenoura Cérebro Chave Chiclete Chocolate Chupeta Chuveiro Cinema Circo Cobra Coco Coelho Cofre Cogumelo Cola Colmeia Cometa Confete Coroa Coruja Cotonete Coxinha Crachá Cratera Crocodilo Cueca Dado Dentadura Dentista Deserto Despertador Detetive Diamante Dicionário Dinossauro Dominó Dragão Duende Eclipse Elefante Elevador Escada Escorpião Escova Esmalte Esponja Esqueleto Estátua Estrela Extintor Fada Fantasia Fantasma Farmácia Farofa Farol Fazenda Feijoada Ferradura Fogueira Fofoca Foguete Formiga Fósforo Fralda Furacão Futebol Gaiola Galinha Gangorra Garfo Gaveta Geladeira Gelatina Girafa Girassol Goleiro Gravata Grampo Guitarra Guardanapo Helicóptero Hospital Iglu Ilha Ímã Incêndio Injeção Jacaré Janela Jangada Jardim Joaninha Jornal Juiz Labirinto Lâmpada Lanterna Laranja Leão Leque Limão Língua Lixeira Lobisomem Lupa Luva Maçã Macaco Machado Mágico Mala Mamadeira Mapa Máscara Medalha Melancia Mergulho Microfone Milho Mochila Moeda Moinho Montanha Morango Morcego Múmia Navio Neblina Ninho Novela Nuvem Óculos Ovelha Padaria Palhaço Palito Panetone Panqueca Papagaio Paraquedas Pastel Patins Pavão Pedágio Peneira Pente Pérola Peruca Pião Piano Picolé Pimenta Pinguim Pipa Pipoca Pirâmide Pirata Piscina Polvo Ponte Porco Prego Presente Pudim Pulga Quadrilha Quebra-cabeça Queijo Rabanada Raio Raquete Ratoeira Rede Relógio Remédio Robô Rodoviária Rolha Sabonete Saci Sanfona Sapato Sapo Saudade Semáforo Sereia Serrote Sino Skate Sombra Soneca Sorvete Soluço Submarino Tambor Tapete Tartaruga Tatuagem Teclado Telescópio Tesoura Tesouro Tijolo Tomada Tornado Torneira Trampolim Travesseiro Trenó Tubarão Tucano Túnel Unicórnio Urubu Vacina Vampiro Varal Vassoura Vela Ventilador Vidente Violão Vitamina Vulcão Xadrez Xarope Xerife Zebra Zíper Zumbi`.split(/\s+/).concat(`Titanic|Matrix|Avatar|Shrek|Toy Story|Rei Leão|Frozen|Jurassic Park|Star Wars|Harry Potter|Homem-Aranha|Batman|Vingadores|Coringa|Rocky|E.T.|Tropa de Elite|Cidade de Deus|O Auto da Compadecida|Minha Mãe é uma Peça|Procurando Nemo|Divertida Mente|Velozes e Furiosos|Piratas do Caribe|De Volta para o Futuro|Esqueceram de Mim|Carros|Madagascar|Friends|Chaves|Stranger Things|La Casa de Papel|Round 6|Breaking Bad|Game of Thrones|The Office|Wandinha|Grey's Anatomy|Todo Mundo Odeia o Chris|Um Maluco no Pedaço|The Walking Dead|Dark|Sintonia|A Grande Família|Castelo Rá-Tim-Bum|Avenida Brasil|Os Simpsons|Bob Esponja|Turma da Mônica|Pokémon|Naruto|Dragon Ball|Scooby-Doo|Tom e Jerry|Pica-Pau|Mickey|Peppa Pig|Ben 10|Hora de Aventura|Caverna do Dragão|Os Flintstones|Pernalonga|Galinha Pintadinha|Anitta|Neymar|Xuxa|Silvio Santos|Faustão|Pelé|Marta|Ayrton Senna|Ivete Sangalo|Gretchen|Beyoncé|Taylor Swift|Michael Jackson|Madonna|Shakira|Lady Gaga|Elvis Presley|Rihanna|Justin Bieber|Freddie Mercury|Messi|Cristiano Ronaldo|Keanu Reeves|Leonardo DiCaprio|Fernanda Montenegro|Paulo Gustavo|Ana Maria Braga|Luva de Pedreiro|Darth Vader|Pikachu|Barbie`.split('|'));
+const $=id=>document.getElementById(id),embaralha=a=>a.sort(()=>Math.random()-.5);
+let acertos,monte=[],duplas=['Dupla A','Dupla B'],pontos,vez,fila,tempo,fim,relogio;
+try{const s=JSON.parse(localStorage.getItem('megasenha'));monte=s.monte||[];duplas=s.duplas||duplas}catch(e){}
+const salva=()=>{try{localStorage.setItem('megasenha',JSON.stringify({monte,duplas}))}catch(e){}};
+const puxa=()=>{if(!monte.length)monte=embaralha([...banco]);const p=monte.pop();salva();return p};
+const limpa=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function cadastro(){
+ clearInterval(relogio);pontos=[0,0];
+ tela(`<h2>Quem vai jogar?</h2>`+[0,1].map(i=>`<label>Dupla ${i+1}<input id="d${i}" maxlength="30" placeholder="Ex.: Ana e Beto"></label>`).join(''),
+ botao('Começar o jogo',()=>{duplas=[0,1].map(i=>$('d'+i).value.trim()||duplas[i]);salva();novo()}));
+ [0,1].forEach(i=>$('d'+i).value=duplas[i])
+}
+const botao=(t,f,c='')=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;return b};
+function tela(html,...bs){$('carta').innerHTML=html;$('acoes').replaceChildren(...bs);$('placar').textContent=`${duplas[0]}: ${pontos[0]}   |   ${duplas[1]}: ${pontos[1]}`}
+function novo(){pontos=[0,0];vez=0;prepara()}
+function prepara(){
+ const d=vez%2;
+ if(vez==8){const[a,b]=pontos;tela(`<h2>${a==b?'Empate!':`Vitória: ${limpa(duplas[a>b?0:1])}!`}</h2>`,botao('Novo jogo, mesmas duplas',novo),botao('Trocar duplas',cadastro,'sec'));return}
+ tela(`<h2>Vez de ${limpa(duplas[d])}</h2><p>Rodada ${Math.floor(vez/2)+1} de 4</p><p>Quem dá as dicas pega o celular. O parceiro não pode ver a tela.</p>`,botao('Começar 60 segundos',comeca),botao('Novo jogo',cadastro,'sec'))
+}
+function comeca(){
+ fila=puxa();acertos=0;fim=Date.now()+60000;mostra();
+ relogio=setInterval(()=>{tempo=Math.ceil((fim-Date.now())/1000);if(tempo<=0)acaba('Tempo esgotado!');else if($('t'))$('t').textContent=tempo},200)
+}
+function mostra(){
+ tempo=Math.ceil((fim-Date.now())/1000);
+ tela(`<div class="tempo" id="t">${tempo}</div><div class="senha">${fila}</div><p>Acertos nesta vez: ${acertos}</p>`,
+ botao('Acertou',()=>{pontos[vez%2]++;acertos++;fila=puxa();mostra()}),
+ botao('Pular',()=>{fila=puxa();mostra()},'sec'))
+}
+function acaba(titulo){
+ clearInterval(relogio);vez++;
+ tela(`<h2>${titulo}</h2><p>Acertos nesta vez: ${acertos}</p><p>Última senha: ${fila}</p>`,botao('Continuar',prepara))
+}
+cadastro();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
